@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>SmartBus Pass</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    
+    <!-- LOGIN SCREEN -->
+    <section id="screen-login" class="screen active">
+      <div class="login-container">
+        <div class="login-header">
+          <div class="logo-icon">🚌</div>
+          <h1>SmartBus Pass</h1>
+          <p class="subtitle">Bus Pass Online Management System</p>
+        </div>
+        <form id="login-form" class="login-form">
+          <div class="input-group">
+            <input type="text" id="login-username" placeholder="Username" autocomplete="username" required>
+          </div>
+          <div class="input-group">
+            <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required>
+          </div>
+          <a href="#" id="forgot-password" class="forgot-link">Forgot Password?</a>
+          <p id="login-error" class="error-msg"></p>
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD SCREEN -->
+    <section id="screen-dashboard" class="screen">
+      <header class="app-header">
+        <h1>Dashboard</h1>
+        <button id="btn-logout" class="btn-icon" aria-label="Logout">↪</button>
+      </header>
+      <div id="expiry-alert" class="expiry-alert hidden">
+        <span>⚠️ Your pass expires in <strong id="expiry-days"></strong> days!</span>
+      </div>
+      <div class="dashboard-grid">
+        <a href="#" class="card dashboard-card" data-screen="application">
+          <span class="card-icon">📝</span>
+          <h3>Application</h3>
+          <p>New Bus Pass</p>
+        </a>
+        <a href="#" class="card dashboard-card" data-screen="renewal">
+          <span class="card-icon">🔄</span>
+          <h3>Renewal</h3>
+          <p>Renew Pass</p>
+        </a>
+        <a href="#" class="card dashboard-card" data-screen="payment-history">
+          <span class="card-icon">📋</span>
+          <h3>Payment History</h3>
+          <p>View Receipts</p>
+        </a>
+        <a href="#" class="card dashboard-card" data-screen="digital-pass">
+          <span class="card-icon">🎫</span>
+          <h3>Digital Bus Pass</h3>
+          <p>My Pass</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- APPLICATION SCREEN -->
+    <section id="screen-application" class="screen">
+      <header class="app-header">
+        <button class="btn-back" data-back="dashboard">←</button>
+        <h1>New Application</h1>
+      </header>
+      <form id="application-form" class="form-scroll">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="app-fullname" placeholder="Enter full name" required>
+        </div>
+        <div class="input-group">
+          <label>Phone Number</label>
+          <input type="tel" id="app-phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+        </div>
+        <div class="input-group">
+          <label>Route From</label>
+          <input type="text" id="app-route-from" placeholder="Starting location" required>
+        </div>
+        <div class="input-group">
+          <label>Route To</label>
+          <input type="text" id="app-route-to" placeholder="Destination" required>
+        </div>
+        <div class="input-group">
+          <label>College Name</label>
+          <input type="text" id="app-college" placeholder="Your college name" required>
+        </div>
+        <div class="input-group">
+          <label>Department</label>
+          <input type="text" id="app-department" placeholder="e.g. Computer Science" required>
+        </div>
+        <div class="input-group">
+          <label>Duration</label>
+          <select id="app-duration">
+            <option value="1">Monthly</option>
+            <option value="3">Quarterly</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Passport Photo</label>
+          <div class="photo-upload">
+            <input type="file" id="app-photo" accept="image/*" capture="user">
+            <div class="photo-preview" id="photo-preview">
+              <span>📷</span>
+              <p>Tap to upload photo</p>
+            </div>
+          </div>
+        </div>
+        <div class="input-group">
+          <p class="expiry-preview">Expiry: <strong id="app-expiry-preview">--</strong></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Proceed to Pay</button>
+      </form>
+    </section>
+
+    <!-- PAYMENT SCREEN -->
+    <section id="screen-payment" class="screen">
+      <header class="app-header">
+        <button class="btn-back" data-back="application">←</button>
+        <h1>Online Payment</h1>
+      </header>
+      <div class="payment-scroll">
+        <div class="payment-summary card">
+          <h3>Payment Summary</h3>
+          <p>Amount: <strong id="payment-amount">₹0</strong></p>
+        </div>
+        <form id="payment-form">
+          <div class="input-group">
+            <label>Card Number</label>
+            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" pattern="[0-9\s]{16,19}">
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label>Expiry (MM/YY)</label>
+              <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="input-group">
+              <label>CVV</label>
+              <input type="password" id="card-cvv" placeholder="***" maxlength="4" pattern="[0-9]{3,4}">
+            </div>
+          </div>
+          <p id="payment-error" class="error-msg"></p>
+          <button type="submit" class="btn btn-primary btn-block">Pay Now</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- RENEWAL SCREEN -->
+    <section id="screen-renewal" class="screen">
+      <header class="app-header">
+        <button class="btn-back" data-back="dashboard">←</button>
+        <h1>Renew Pass</h1>
+      </header>
+      <form id="renewal-form" class="form-scroll">
+        <div class="input-group">
+          <label>Pass ID</label>
+          <input type="text" id="renewal-pass-id" placeholder="Enter your Pass ID" required>
+        </div>
+        <button type="button" id="btn-lookup-pass" class="btn btn-secondary btn-block">Lookup Pass</button>
+        <div id="renewal-details" class="hidden">
+          <div class="card renewal-info">
+            <p>Current Expiry: <strong id="renewal-current-expiry">--</strong></p>
+          </div>
+          <div class="input-group">
+            <label>Renewal Type</label>
+            <select id="renewal-type">
+              <option value="1">Monthly</option>
+              <option value="3">Quarterly</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <p>New Expiry: <strong id="renewal-new-expiry">--</strong></p>
+            <p>Amount: <strong id="renewal-amount">₹0</strong></p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Proceed to Payment</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- RENEWAL PAYMENT SCREEN -->
+    <section id="screen-renewal-payment" class="screen">
+      <header class="app-header">
+        <button class="btn-back" data-back="renewal">←</button>
+        <h1>Renewal Payment</h1>
+      </header>
+      <div class="payment-scroll">
+        <div class="payment-summary card">
+          <h3>Renewal Payment</h3>
+          <p>Amount: <strong id="renewal-payment-amount">₹0</strong></p>
+        </div>
+        <form id="renewal-payment-form">
+          <div class="input-group">
+            <label>Card Number</label>
+            <input type="text" id="renewal-card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label>Expiry (MM/YY)</label>
+              <input type="text" id="renewal-card-expiry" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="input-group">
+              <label>CVV</label>
+              <input type="password" id="renewal-card-cvv" placeholder="***" maxlength="4">
+            </div>
+          </div>
+          <p id="renewal-payment-error" class="error-msg"></p>
+          <button type="submit" class="btn btn-primary btn-block">Pay Now</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAYMENT HISTORY SCREEN -->
+    <section id="screen-payment-history" class="screen">
+      <header class="app-header">
+        <button class="btn-back" data-back="dashboard">←</button>
+        <h1>Payment History</h1>
+      </header>
+      <div class="history-controls">
+        <select id="history-filter">
+          <option value="all">All</option>
+          <option value="new">New</option>
+          <option value="renewal">Renewal</option>
+        </select>
+      </div>
+      <div class="history-scroll">
+        <div id="payment-history-list" class="history-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DIGITAL BUS PASS SCREEN -->
+    <section id="screen-digital-pass" class="screen">
+      <header class="app-header">
+        <button class="btn-back" data-back="dashboard">←</button>
+        <h1>My Bus Pass</h1>
+      </header>
+      <div class="pass-scroll">
+        <div id="pass-card" class="pass-card card">
+          <div class="pass-header">
+            <span class="pass-status active">ACTIVE</span>
+            <span class="pass-badge">SmartBus Pass</span>
+          </div>
+          <div class="pass-body">
+            <div class="pass-photo">
+              <img id="pass-photo-img" src="" alt="Photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div id="pass-photo-placeholder" class="photo-placeholder">📷</div>
+            </div>
+            <div class="pass-info">
+              <h2 id="pass-name">Student Name</h2>
+              <p id="pass-college">College Name</p>
+              <p id="pass-department">Department</p>
+              <p class="pass-route"><span id="pass-route-from">From</span> → <span id="pass-route-to">To</span></p>
+              <p>Expiry: <strong id="pass-expiry">--</strong></p>
+              <p>Pass ID: <strong id="pass-id">--</strong></p>
+            </div>
+          </div>
+          <div class="pass-qr">
+            <img id="pass-qr-img" src="" alt="QR Code">
+          </div>
+          <div class="pass-actions">
+            <button id="btn-download-pass" class="btn btn-secondary">Download</button>
+            <button id="btn-share-pass" class="btn btn-primary">Share</button>
+          </div>
+        </div>
+        <div id="no-pass-message" class="no-pass hidden">
+          <p>No active pass found.</p>
+          <a href="#" class="btn btn-primary" data-screen="application">Apply Now</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="modal-forgot" class="modal hidden">
+    <div class="modal-content">
+      <h3>Forgot Password</h3>
+      <p>Enter your username to receive password reset instructions.</p>
+      <input type="text" id="forgot-username" placeholder="Username">
+      <p id="forgot-message" class="success-msg"></p>
+      <div class="modal-actions">
+        <button id="btn-forgot-submit" class="btn btn-primary">Submit</button>
+        <button id="btn-forgot-close" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

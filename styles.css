@@ -1,0 +1,697 @@
+/* SmartBus Pass - iPhone 13 optimized (390x844) */
+/* Premium light green + dark blue theme */
+
+:root {
+  --primary: #0a3d62;
+  --primary-light: #1e5f8a;
+  --accent: #7dd956;
+  --accent-light: #a8e68a;
+  --accent-muted: #c8f0b8;
+  --bg: #f0f9eb;
+  --card-bg: #ffffff;
+  --text: #1a2a3a;
+  --text-muted: #5a6a7a;
+  --error: #c0392b;
+  --success: #27ae60;
+  --shadow: 0 4px 20px rgba(10, 61, 98, 0.08);
+  --shadow-hover: 0 8px 28px rgba(10, 61, 98, 0.12);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App container - iPhone 13 viewport */
+.app-container {
+  max-width: 390px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(10, 61, 98, 0.06);
+}
+
+/* Screens */
+.screen {
+  display: none;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+  animation: fadeSlide 0.4s ease-out;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Login */
+#screen-login {
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-container {
+  width: 100%;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.logo-icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 4px 8px rgba(10, 61, 98, 0.15));
+}
+
+.login-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.login-form {
+  background: var(--card-bg);
+  padding: 28px 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid rgba(10, 61, 98, 0.15);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  color: var(--text);
+  background: var(--card-bg);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(125, 217, 86, 0.25);
+}
+
+.input-group input::placeholder {
+  color: #aaa;
+}
+
+.forgot-link {
+  display: block;
+  text-align: right;
+  font-size: 13px;
+  color: var(--primary-light);
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.forgot-link:active {
+  opacity: 0.8;
+}
+
+.error-msg {
+  font-size: 13px;
+  color: var(--error);
+  margin-bottom: 12px;
+  min-height: 18px;
+}
+
+.success-msg {
+  font-size: 13px;
+  color: var(--success);
+  margin-bottom: 12px;
+}
+
+/* Buttons */
+.btn {
+  padding: 14px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(10, 61, 98, 0.3);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(10, 61, 98, 0.35);
+}
+
+.btn-secondary {
+  background: var(--accent-muted);
+  color: var(--primary);
+  border: 1.5px solid var(--accent);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--primary);
+  padding: 8px 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--primary);
+  padding: 8px;
+  cursor: pointer;
+}
+
+/* App Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  padding-top: max(16px, env(safe-area-inset-top));
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white;
+  box-shadow: var(--shadow);
+}
+
+.app-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Dashboard */
+#screen-dashboard {
+  padding: 0;
+}
+
+.expiry-alert {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  color: #856404;
+  padding: 12px 20px;
+  font-size: 14px;
+  text-align: center;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.dashboard-grid {
+  flex: 1;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-content: start;
+}
+
+.dashboard-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  text-decoration: none;
+  color: inherit;
+  min-height: 120px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.dashboard-card:active {
+  transform: scale(0.97);
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  transition: box-shadow var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.card p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Forms */
+.form-scroll,
+.payment-scroll,
+.history-scroll,
+.pass-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Photo upload */
+.photo-upload {
+  position: relative;
+}
+
+.photo-upload input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.photo-preview {
+  border: 2px dashed rgba(10, 61, 98, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 32px;
+  text-align: center;
+  background: rgba(125, 217, 86, 0.08);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.photo-preview.has-image {
+  border-style: solid;
+  padding: 8px;
+}
+
+.photo-preview img {
+  max-width: 120px;
+  max-height: 150px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.photo-preview span {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+
+.photo-preview p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.expiry-preview {
+  font-size: 14px;
+  color: var(--primary);
+}
+
+/* Payment */
+.payment-summary {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.payment-summary h3 {
+  font-size: 16px;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.payment-summary p {
+  font-size: 18px;
+  color: var(--text);
+}
+
+/* Renewal */
+.renewal-info {
+  margin-bottom: 20px;
+}
+
+/* Payment History */
+.history-controls {
+  padding: 0 20px 12px;
+}
+
+.history-controls select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid rgba(10, 61, 98, 0.15);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+.history-list {
+  padding: 0 20px 20px;
+}
+
+.history-item {
+  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.history-item .left {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-item .right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.history-item .id {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.history-item .date {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.history-item .amount {
+  font-weight: 600;
+  color: var(--success);
+}
+
+.history-item .type {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--accent-muted);
+  color: var(--primary);
+}
+
+.history-item .status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(39, 174, 96, 0.2);
+  color: var(--success);
+}
+
+.history-item .btn-receipt {
+  padding: 8px 16px;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.empty-history {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-muted);
+}
+
+/* Digital Pass Card */
+.pass-card {
+  margin: 20px;
+  overflow: hidden;
+  max-width: 350px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pass-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white;
+}
+
+.pass-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 20px;
+}
+
+.pass-status.active {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.pass-badge {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.pass-body {
+  display: flex;
+  padding: 20px;
+  gap: 16px;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.pass-photo {
+  flex-shrink: 0;
+  width: 90px;
+  height: 110px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pass-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  font-size: 36px;
+  opacity: 0.5;
+}
+
+.pass-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pass-info h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.pass-info p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.pass-route {
+  margin-top: 8px !important;
+  font-weight: 500;
+  color: var(--primary) !important;
+}
+
+.pass-qr {
+  padding: 20px;
+  text-align: center;
+  background: rgba(125, 217, 86, 0.06);
+}
+
+.pass-qr img {
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  background: white;
+  padding: 8px;
+  box-shadow: var(--shadow);
+}
+
+.pass-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.pass-actions .btn {
+  flex: 1;
+}
+
+.no-pass {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.no-pass p {
+  margin-bottom: 20px;
+  color: var(--text-muted);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 340px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.modal-content h3 {
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.modal-content p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid rgba(10, 61, 98, 0.15);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
+
+/* iOS safe areas */
+@supports (padding: max(0px)) {
+  .app-header {
+    padding-top: max(16px, env(safe-area-inset-top));
+  }
+  .form-scroll, .payment-scroll, .pass-scroll {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}
